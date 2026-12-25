@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Carrinho</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="stylesheet" href="assets/css/style.css"></head><body>
 <main><h1 style="margin-bottom:20px">Carrinho</h1><div id="cart"></div></main>
 <script src="assets/js/loja.js"></script><script>
@@ -8,17 +9,17 @@ function render(){const c=carrinho();const sub=c.reduce((s,i)=>s+i.preco*i.qtd,0
 document.getElementById('cart').innerHTML=c.length?`
 ${c.map((i,idx)=>`<div class="item"><img src="${esc(i.img)}"><div><b>${esc(i.nome)}</b>
 <div style="color:#aaa;font-size:13px">${Object.entries(i.vars||{}).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')}</div>
-<div class="qtd" style="margin-top:8px"><button onclick="muda(${idx},-1)">−</button><input value="${i.qtd}" readonly><button onclick="muda(${idx},1)">+</button></div>
+<div class="qtd" style="margin-top:8px"><button onclick="muda(${idx},-1)">${ICON.minus}</button><input value="${i.qtd}" readonly><button onclick="muda(${idx},1)">${ICON.plus}</button></div>
 <a href="#" onclick="remove(${idx});return false" style="color:#ec4899;font-size:13px"> Remover</a></div>
 <div class="preco">${BRL(i.preco*i.qtd)}</div></div>`).join('')}
 <div class="resumo"><div class="campo"><input placeholder="Cupom de desconto"><button onclick="alert('Cupom será validado no checkout (gateway a ligar).')">Aplicar</button></div>
 <div class="campo"><input id="cep" placeholder="CEP para calcular o frete"><button onclick="frete()">Calcular</button></div>
-<div id="freteinfo" style="color:#aaa;font-size:14px">${sub>=250?'🎉 Você ganhou FRETE GRÁTIS!':'Frete grátis a partir de R$ 250 — faltam '+BRL(250-sub)}</div>
+<div id="freteinfo" style="color:#aaa;font-size:14px">${ICON.truck} ${sub>=250?'Você ganhou FRETE GRÁTIS!':'Frete grátis a partir de R$ 250 — faltam '+BRL(250-sub)}</div>
 <div class="linha"><span>Subtotal</span><b>${BRL(sub)}</b></div>
 <div class="linha"><span>No Pix (5% off)</span><b style="color:#22c55e">${BRL(sub*0.95)}</b></div>
 <a href="checkout.html"><button class="comprar">Finalizar compra</button></a>
 <a href="index.html" style="color:#8b5cf6">Continuar comprando</a></div>`
-:'<p>Seu carrinho está vazio. <a href="index.html" style="color:#8b5cf6">Ver produtos →</a></p>'}
+:'<p>Seu carrinho está vazio. <a href="index.html" style="color:#8b5cf6">Ver produtos ${ICON.arrow}</a></p>'}
 function muda(i,d){const c=carrinho();c[i].qtd=Math.max(1,c[i].qtd+d);salvarCart(c);render()}
 function remove(i){const c=carrinho();c.splice(i,1);salvarCart(c);render()}
 function frete(){const cep=document.getElementById('cep').value.replace(/\D/g,'');
