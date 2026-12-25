@@ -1,0 +1,37 @@
+name: Atualizar site
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar ZIP na raiz e limpar
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib
+          z = zipfile.ZipFile('chiquezada-site-v2.zip')
+          names = [n for n in z.namelist() if n.strip()]
+          tops = {n.split('/')[0] for n in names}
+          strip = len(tops) == 1 and all('/' in n for n in names) and list(tops)[0] not in ('assets', 'data', '.github')
+          for n in names:
+              if n.endswith('/'):
+                  continue
+              dest = '/'.join(n.split('/')[1:]) if strip else n
+              if not dest:
+                  continue
+              p = pathlib.Path(dest)
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(z.read(n))
+              print(dest)
+          PY
+          rm -f chiquezada-site-v2.zip
+          find . -path ./.git -prune -o -type f \( -name 'modelo-moletom-preto.jpg' -o -name 'modelo-camiseta.jpg' -o -name 'modelo-dupla.jpg' \) -print -delete
+          rm -f .github/workflows/atualizar.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Atualiza site: modelos vestindo pecas reais (Gojo, Kokushibo, Shinobu+Hinata)' || echo 'sem mudancas'
+          git push
