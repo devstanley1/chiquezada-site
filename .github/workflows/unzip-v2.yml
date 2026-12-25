@@ -1,0 +1,33 @@
+name: unzip-v2-temp
+on: push
+permissions:
+  contents: write
+jobs:
+  unzip:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar ZIP na raiz e limpar temporarios
+        run: |
+          set -e
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -o chiquezada-site-v2.zip -d /tmp/site
+          SRC=/tmp/site
+          if [ ! -f "$SRC/index.html" ]; then
+            INNER=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$INNER" ]; then SRC=$(dirname "$INNER"); fi
+          fi
+          echo "Fonte: $SRC"
+          ls -la "$SRC"
+          cp -a "$SRC"/. .
+          rm -rf __MACOSX
+          rm -f .DS_Store chiquezada-site-v2.zip
+          rm -f .github/workflows/unzip-v2.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Atualiza site: modelos, banners, @chiquezada e botao carrinho"
+          git push
