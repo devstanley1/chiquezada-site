@@ -201,3 +201,46 @@ footer{border-top:1px solid var(--line);background:var(--bg2);margin-top:40px}
 @media(max-width:768px){.burger{display:grid}}
 
 @media(max-width:640px){.logo img{height:38px}.hwrap{gap:14px;padding:12px 16px}}
+
+/* botoes carrinho + banners lifestyle */
+.card-acoes{margin-top:auto;padding-top:14px;display:grid;gap:8px}
+.add-cart{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--grad);color:#fff;border:0;padding:12px 14px;border-radius:11px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;transition:.25s;box-shadow:0 10px 24px rgba(147,51,234,.32)}
+.add-cart:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(147,51,234,.45)}
+.add-cart.ok{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.ver-prod{display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(139,92,246,.12);color:var(--rox2);font-weight:700;font-size:13px;padding:10px;border-radius:11px;transition:.25s}
+.ver-prod:hover{background:rgba(139,92,246,.22);color:#fff}
+.add-cart-grande{padding:16px;font-size:16px;margin-top:18px;border-radius:15px}
+.comprar{margin-top:12px}
+.foto-banner{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;display:block;border:1px solid var(--line)}
+.foto-banner img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.foto-banner:hover img{transform:scale(1.07)}
+.fb-txt{position:absolute;inset:auto 0 0;padding:56px 20px 18px;background:linear-gradient(transparent,rgba(5,5,12,.92));display:grid;gap:2px}
+.fb-txt b{font-family:Sora,sans-serif;font-size:22px}
+.fb-txt small{color:#d6d6e2;font-size:13.5px}
+.fb-cta{margin-top:8px;display:inline-flex;align-items:center;gap:6px;color:var(--rox2);font-weight:800;font-size:13.5px}
+.mosaico{margin-top:0}
+.promo-dupla{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.promo{display:flex;align-items:center;gap:16px;padding:26px;border-radius:22px;border:1px solid var(--line);transition:.25s}
+.promo:hover{transform:translateY(-3px)}
+.promo b{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+.promo span{flex:1;display:grid;gap:2px}
+.promo strong{font-family:Sora,sans-serif;font-size:19px;line-height:1.25}
+.promo small{color:#e2e2ee;font-size:13.5px}
+.promo-frete{background:linear-gradient(120deg,#3b1470,#7c3aed)}
+.promo-pix{background:linear-gradient(120deg,#831843,#c026d3)}
+.banner-colecao{margin-top:56px;display:grid;grid-template-columns:1fr 1.1fr;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(700px 380px at 100% 0,rgba(192,38,211,.35),transparent 60%),linear-gradient(120deg,#14101f,#1d1030)}
+.banner-colecao img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.bc-txt{padding:44px 42px;display:grid;align-content:center;gap:14px}
+.bc-txt .tag{justify-self:start;background:rgba(255,255,255,.1);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rox2)}
+.bc-txt h2{font-size:clamp(26px,3.2vw,38px);line-height:1.12}
+.bc-txt p{color:var(--mut)}
+.bc-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+.bc-links a{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:700;font-size:13.5px;transition:.2s}
+.bc-links a:hover{background:var(--grad);border-color:transparent}
+.banner-social{margin-top:56px;display:flex;align-items:center;gap:24px;padding:30px 36px;border-radius:26px;border:1px solid var(--line);background:radial-gradient(600px 280px at 0 0,rgba(124,58,237,.4),transparent 60%),var(--card);transition:.25s;flex-wrap:wrap}
+.banner-social:hover{border-color:rgba(139,92,246,.5)}
+.banner-social img{height:52px;width:auto}
+.banner-social span{flex:1;display:grid;gap:3px;min-width:220px}
+.banner-social strong{font-family:Sora,sans-serif;font-size:21px}
+.banner-social small{color:var(--mut)}
+@media(max-width:768px){.promo-dupla{grid-template-columns:1fr}.banner-colecao{grid-template-columns:1fr}.banner-colecao img{min-height:240px}.bc-txt{padding:30px 24px}.banner-social{padding:26px 22px}}

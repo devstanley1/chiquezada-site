@@ -17,6 +17,7 @@ const ICON={
  flame:_ic('<path d="M12 22c4.1 0 7-2.8 7-7 0-3.1-1.9-5.4-3.5-7.1C14 6.4 13 4.4 13 2c-3 2-5 5-5 8-1-.7-1.7-1.7-2-3.1C5 8.3 4 10.2 4 12.5 4 18.4 7.6 22 12 22Z"/>','ic ic-md'),
  alert:_ic('<path d="M12 3.5 22 20.5H2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/>','ic ic-md'),
  minus:_ic('<path d="M5 12h14"/>','ic ic-md'),
+ cartPlus:_ic('<path d="M3 3h2l2.3 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1.3"/><circle cx="19" cy="21" r="1.3"/><path d="M12 8v6M9 11h6"/>','ic ic-sm'),
  plus:_ic('<path d="M12 5v14M5 12h14"/>','ic ic-md')
 };
 
@@ -32,12 +33,26 @@ function salvarCart(c){localStorage.setItem('chiquezada_cart',JSON.stringify(c))
 function badge(){const n=carrinho().reduce((s,i)=>s+i.qtd,0);document.querySelectorAll('.badge').forEach(b=>b.textContent=n)}
 function desconto(p){return p.preco>p.promo?Math.round((1-p.promo/p.preco)*100):0}
 function parcela(p){const n=Math.min(18,Math.max(1,Math.floor(p.promo/9.9)));return `${n}x de ${BRL(p.promo/n)}`}
-function card(p){const d=desconto(p);return `<a class="card" href="produto.html?p=${encodeURIComponent(p.slug)}">
- ${d?`<span class="selo">-${d}%</span>`:''}<div class="foto"><img loading="lazy" src="${esc(p.imgs[0])}" alt="${esc(p.nome)}"></div>
- <div class="info"><h3>${esc(p.nome)}</h3>${p.preco>p.promo?`<div class="antigo">${BRL(p.preco)}</div>`:''}
+function addAoCarrinho(p,qtdAdd=1,varsSel={}){
+ const c=carrinho();const chave=p.slug+JSON.stringify(varsSel);
+ const ex=c.find(i=>i.chave===chave);
+ if(ex)ex.qtd+=qtdAdd;else c.push({chave,slug:p.slug,nome:p.nome,img:p.imgs[0],preco:p.promo,vars:{...varsSel},qtd:qtdAdd});
+ salvarCart(c);
+}
+function cardAdd(slug,btn){
+ const p=PRODS.find(x=>x.slug===slug);if(!p)return;
+ if(Object.keys(p.vars).length){location.href='produto.html?p='+encodeURIComponent(slug);return}
+ addAoCarrinho(p);
+ if(btn){const orig=btn.innerHTML;btn.classList.add('ok');btn.innerHTML=ICON.check+' Adicionado!';
+  setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=orig},1800)}
+}
+function card(p){const d=desconto(p);const temVars=Object.keys(p.vars).length>0;return `<article class="card">
+ ${d?`<span class="selo">-${d}%</span>`:''}<a class="foto" href="produto.html?p=${encodeURIComponent(p.slug)}"><img loading="lazy" src="${esc(p.imgs[0])}" alt="${esc(p.nome)}"></a>
+ <div class="info"><a href="produto.html?p=${encodeURIComponent(p.slug)}"><h3>${esc(p.nome)}</h3></a>${p.preco>p.promo?`<div class="antigo">${BRL(p.preco)}</div>`:''}
  <div class="preco">${BRL(p.promo)}</div><div class="parc">${parcela(p)} sem juros</div>
  <div class="pix">${BRL(p.promo*0.95)} no Pix (5% off)</div>
- <div class="rapido"><span>Ver produto ${ICON.arrow}</span></div></div></a>`}
+ <div class="card-acoes"><button class="add-cart" data-slug="${esc(p.slug)}" onclick="cardAdd(this.dataset.slug,this)">${ICON.cartPlus} Adicionar ao carrinho</button>
+ <a class="ver-prod" href="produto.html?p=${encodeURIComponent(p.slug)}">Ver produto ${ICON.arrow}</a></div></div></article>`}
 function layout(titulo){
  document.title=titulo+' - Chiquezada';
  document.body.insertAdjacentHTML('afterbegin',`
@@ -54,7 +69,7 @@ function layout(titulo){
  <div><h4>Categorias</h4>${MENU.map(c=>`<a href="categoria.html?c=${slugCat(c)}">${c}</a>`).join('')}</div>
  <div><h4>Atendimento</h4><a href="https://wa.me/5586999846614">WhatsApp: 86 99984-6614</a>
  <a href="mailto:contato.chiquezada@gmail.com">contato.chiquezada@gmail.com</a>
- <a href="https://www.instagram.com/lojachiquezada/">Instagram @lojachiquezada</a>
+ <a href="https://www.instagram.com/chiquezada/">Instagram @chiquezada</a>
  <div class="pags"><span>Pix</span><span>Boleto</span><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Elo</span><span>Hiper</span><span>Diners</span></div></div></div>
  <p class="copy">© Chiquezada · Feito para fãs de anime</p></footer>
  <a class="whats" href="https://wa.me/5586999846614" title="WhatsApp">${ICON.whats}</a>

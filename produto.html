@@ -20,7 +20,8 @@ document.getElementById('prod').innerHTML=`
 ${Object.entries(p.vars).map(([k,vs])=>`<div class="vars"><b>${esc(k)}</b>${vs.map(v=>`<button data-k="${esc(k)}" data-v="${esc(v)}" onclick="sel[this.dataset.k]=this.dataset.v;this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${esc(v)}</button>`).join('')}</div>`).join('')}
 <div class="qtd"><button onclick="qtd=Math.max(1,qtd-1);document.getElementById('q').value=qtd">${ICON.minus}</button>
 <input id="q" value="1" readonly><button onclick="qtd++;document.getElementById('q').value=qtd">${ICON.plus}</button></div>
-<button class="comprar" onclick="comprar()">Comprar</button>
+<button class="add-cart add-cart-grande" onclick="adicionar(false)">${ICON.cartPlus} Adicionar ao carrinho</button>
+<button class="comprar" onclick="adicionar(true)">Comprar agora</button>
 <div class="urgencia">${ICON.flame} Apenas <b>12 produtos</b> em estoque<div class="barra"><i></i></div>
 Oferta acaba em <span class="cont" id="cont">--:--:--</span></div></div></div>
 <div class="desc"><h2>Descrição do produto</h2><p>${esc(p.desc||'Produto Chiquezada com qualidade garantida.')}</p></div>
@@ -29,9 +30,8 @@ Oferta acaba em <span class="cont" id="cont">--:--:--</span></div></div></div>
 const fim=Date.now()+5*3600e3+42*60e3;setInterval(()=>{let s=Math.max(0,Math.floor((fim-Date.now())/1e3));
 const el=document.getElementById('cont');if(el)el.textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')},1000);
 })();
-function comprar(){const faltam=Object.keys(atual.vars).filter(k=>!sel[k]);
+function adicionar(irProCarrinho){const faltam=Object.keys(atual.vars).filter(k=>!sel[k]);
 if(faltam.length){alert('Selecione: '+faltam.join(', '));return}
-const c=carrinho();const chave=atual.slug+JSON.stringify(sel);
-const ex=c.find(i=>i.chave===chave);
-if(ex)ex.qtd+=qtd;else c.push({chave,slug:atual.slug,nome:atual.nome,img:atual.imgs[0],preco:atual.promo,vars:{...sel},qtd});
-salvarCart(c);document.getElementById('modal').style.display='flex'}</script></body></html>
+addAoCarrinho(atual,qtd,sel);
+if(irProCarrinho){location.href='carrinho.html';return}
+document.getElementById('modal').style.display='flex'}</script></body></html>

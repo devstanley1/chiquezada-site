@@ -7,28 +7,52 @@
 layout('Chiquezada');
 (async()=>{const P=await carregar();
 const em=c=>P.filter(p=>p.cats.includes(c));
-const mosaico=ps=>`<div class="mosaico">${ps.slice(0,3).map(p=>`<a href="produto.html?p=${encodeURIComponent(p.slug)}"><img loading="lazy" src="${esc(p.imgs[0])}"></a>`).join('')}</div>`;
 const vitrine=(t,c)=>`<section class="secao"><div class="cab"><div><h2>${t}</h2><div class="sub">Selecionados pra você</div></div><a href="categoria.html?c=${slugCat(c)}">Ver todos ${ICON.arrow}</a></div>
 <div class="grid">${em(c).slice(0,8).map(card).join('')}</div></section>`;
 const tiles=ANIME.map(a=>{const p=em(a)[0];return `<a class="tile" href="categoria.html?c=${slugCat(a)}">
-${p?`<img loading="lazy" src="${esc(p.imgs[0])}">`:''}<span>${a}</span></a>`}).join('');
+${p?`<img loading="lazy" src="${esc(p.imgs[0])}" alt="${esc(a)}">`:''}<span>${a}</span></a>`}).join('');
+const fotoBanner=(img,titulo,sub,href,cta)=>`<a class="foto-banner" href="${href}">
+<img loading="lazy" src="${img}" alt="${esc(titulo)}">
+<span class="fb-txt"><b>${titulo}</b><small>${sub}</small><span class="fb-cta">${cta} ${ICON.arrow}</span></span></a>`;
 document.getElementById('home').innerHTML=`
 <section class="hero"><div class="hero-in"><div>
 <span class="tag">Nova coleção anime</span>
 <h1>Vista o seu <em>anime favorito</em></h1>
 <p>Moletons, camisetas e acessórios dos animes que você ama — qualidade garantida, 5% off no Pix e frete grátis a partir de R$ 250.</p>
 <div class="hero-ctas"><a class="btn btn-p" href="categoria.html?c=Ofertas%20da%20Semana">Ver ofertas da semana</a>
-<a class="btn btn-g" href="https://www.instagram.com/lojachiquezada/">@lojachiquezada</a></div></div>
-<a class="hero-img" href="https://www.instagram.com/lojachiquezada/"><img src="assets/img/banner-instagram.png" alt="Siga @lojachiquezada"></a>
+<a class="btn btn-g" href="https://www.instagram.com/chiquezada/">@chiquezada</a></div></div>
+<a class="hero-img" href="categoria.html?c=Moletons"><img src="assets/img/modelo-dupla.jpg" alt="Modelos vestindo moletons de anime da Chiquezada"></a>
 </div></section>
 <div class="beneficios"><div><b>${ICON.shield}</b>Produtos originais e com qualidade garantida</div>
 <div><b>${ICON.tag}</b>5% de desconto em compras à vista no Pix</div>
 <div><b>${ICON.truck}</b>Frete grátis a partir de R$250 para todo Brasil</div>
 <div><b>${ICON.return}</b>Troca sem custo adicional na primeira compra</div></div>
-${mosaico(em('Moletons'))}
+<section class="secao"><div class="cab"><div><h2>Quem veste, recomenda</h2><div class="sub">Looks reais pra você se inspirar</div></div></div>
+<div class="mosaico">
+${fotoBanner('assets/img/modelo-moletom-preto.jpg','Moletons','Estampas que chamam atenção','categoria.html?c=Moletons','Ver moletons')}
+${fotoBanner('assets/img/modelo-camiseta.jpg','Camisetas','Conforto pro dia a dia otaku','categoria.html?c=Camisetas','Ver camisetas')}
+${fotoBanner('assets/img/modelo-dupla.jpg','Pra vestir junto','Combine com quem você ama','categoria.html?c=Ofertas%20da%20Semana','Ver ofertas')}
+</div></section>
 <section class="secao"><div class="cab"><h2>Navegue por categorias</h2></div><div class="tiles">${tiles}</div></section>
-${vitrine('Mais Vendidos','Mais vendidos')}${mosaico(em('Camisetas').slice(3))}
-${vitrine('Ofertas da Semana','Ofertas da Semana')}${mosaico(em('Acessórios'))}
+${vitrine('Mais Vendidos','Mais vendidos')}
+<section class="promo-dupla">
+<a class="promo promo-frete" href="categoria.html?c=Ofertas%20da%20Semana"><b>${ICON.truck}</b>
+<span><strong>Frete grátis a partir de R$ 250</strong><small>Pra todo o Brasil, sem pegadinha</small></span>${ICON.arrow}</a>
+<a class="promo promo-pix" href="categoria.html?c=Ofertas%20da%20Semana"><b>${ICON.tag}</b>
+<span><strong>5% off pagando no Pix</strong><small>Desconto aplicado direto no pedido</small></span>${ICON.arrow}</a>
+</section>
+${vitrine('Ofertas da Semana','Ofertas da Semana')}
+<section class="banner-colecao">
+<img loading="lazy" src="assets/img/modelo-camiseta.jpg" alt="Modelo vestindo camiseta de anime">
+<div class="bc-txt"><span class="tag">Coleção por anime</span>
+<h2>Do seu anime favorito<br>pro seu guarda-roupa</h2>
+<p>Jujutsu Kaisen, Kimetsu no Yaiba, Attack on Titan, Berserk e muito mais — escolha o seu universo.</p>
+<div class="bc-links">${['Jujutsu Kaisen','Kimetsu no Yaiba','Attack on Titan','Berserk','HxH'].map(a=>`<a href="categoria.html?c=${slugCat(a)}">${a}</a>`).join('')}</div>
+</div></section>
+<a class="banner-social" href="https://www.instagram.com/chiquezada/">
+<img src="assets/img/logo.svg" alt="Chiquezada">
+<span><strong>Siga a gente no Instagram</strong><small>@chiquezada · novidades, ofertas e bastidores toda semana</small></span>
+<span class="btn btn-p">Seguir agora</span></a>
 <div class="news"><h2>Receba novidades</h2><p style="color:#aaa">Cadastre seu e-mail e fique por dentro das novidades e ofertas.</p>
 <form id="news-form"><input type="email" required placeholder="E-mail"><button>Cadastre-se</button></form></div>`;
 document.getElementById('news-form').addEventListener('submit',e=>{e.preventDefault();e.currentTarget.innerHTML=`<b class="ok-msg">${ICON.check} Cadastro recebido!</b>`;});
