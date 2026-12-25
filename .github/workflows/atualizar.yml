@@ -27,7 +27,7 @@ jobs:
               print(dest)
           PY
           rm -f chiquezada-site-v2.zip
-          find . -path ./.git -prune -o -type f \( -name 'modelo-moletom-preto.jpg' -o -name 'modelo-camiseta.jpg' -o -name 'modelo-dupla.jpg' \) -print -delete
+          rm -f assets/img/modelo-moletom-preto.jpg assets/img/modelo-camiseta.jpg assets/img/modelo-dupla.jpg modelo-moletom-preto.jpg modelo-camiseta.jpg modelo-dupla.jpg
           rm -f .github/workflows/atualizar.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
