@@ -30,5 +30,6 @@ ${mosaico(em('Moletons'))}
 ${vitrine('Mais Vendidos','Mais vendidos')}${mosaico(em('Camisetas').slice(3))}
 ${vitrine('Ofertas da Semana','Ofertas da Semana')}${mosaico(em('Acessórios'))}
 <div class="news"><h2>Receba novidades</h2><p style="color:#aaa">Cadastre seu e-mail e fique por dentro das novidades e ofertas.</p>
-<form onsubmit="event.preventDefault();this.innerHTML='<b class="ok-msg">'+ICON.check+' Cadastro recebido!</b>'"><input type="email" required placeholder="E-mail"><button>Cadastre-se</button></form></div>`;
+<form id="news-form"><input type="email" required placeholder="E-mail"><button>Cadastre-se</button></form></div>`;
+document.getElementById('news-form').addEventListener('submit',e=>{e.preventDefault();e.currentTarget.innerHTML=`<b class="ok-msg">${ICON.check} Cadastro recebido!</b>`;});
 })();</script></body></html>
