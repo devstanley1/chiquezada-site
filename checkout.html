@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Finalizar compra</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<main><h1>Finalizar compra</h1><div id="co"></div></main>
+<script src="assets/js/loja.js"></script><script>
+layout('Finalizar compra');const c=carrinho();const sub=c.reduce((s,i)=>s+i.preco*i.qtd,0);
+document.getElementById('co').innerHTML=`
+<div class="aviso">⚠️ <b>Checkout em construção:</b> esta é a prévia da loja fora da Yampi. O pagamento (Pix, boleto e cartão) será ligado a um gateway — nenhuma cobrança é feita aqui. Para comprar agora, chame no <a href="https://wa.me/5586999846614" style="text-decoration:underline">WhatsApp 86 99984-6614</a>.</div>
+<div class="resumo"><h3 style="margin-bottom:10px">Resumo do pedido</h3>
+${c.map(i=>`<div class="linha"><span>${Number(i.qtd)||0}x ${esc(i.nome)}</span><b>${BRL(i.preco*i.qtd)}</b></div>`).join('')||'<p>Carrinho vazio.</p>'}
+<div class="linha"><span>Subtotal</span><b>${BRL(sub)}</b></div>
+<div class="linha"><span>No Pix (5% off)</span><b style="color:#22c55e">${BRL(sub*0.95)}</b></div>
+<button class="comprar" disabled style="opacity:.5;cursor:not-allowed">Pagar (gateway a ligar)</button></div>`;</script></body></html>

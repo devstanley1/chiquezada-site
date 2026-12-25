@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Chiquezada</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<main><div id="home">Carregando…</div></main>
+<script src="assets/js/loja.js"></script><script>
+layout('Chiquezada');
+(async()=>{const P=await carregar();
+const em=c=>P.filter(p=>p.cats.includes(c));
+const mosaico=ps=>`<div class="mosaico">${ps.slice(0,3).map(p=>`<a href="produto.html?p=${encodeURIComponent(p.slug)}"><img loading="lazy" src="${esc(p.imgs[0])}"></a>`).join('')}</div>`;
+const vitrine=(t,c)=>`<section class="secao"><div class="cab"><h2>${t}</h2><a href="categoria.html?c=${slugCat(c)}">Ver todos →</a></div>
+<div class="grid">${em(c).slice(0,8).map(card).join('')}</div></section>`;
+const tiles=ANIME.map(a=>{const p=em(a)[0];return `<a class="tile" href="categoria.html?c=${slugCat(a)}">
+${p?`<img loading="lazy" src="${esc(p.imgs[0])}">`:''}<span>${a}</span></a>`}).join('');
+document.getElementById('home').innerHTML=`
+<a href="https://www.instagram.com/lojachiquezada/"><img class="banner" src="assets/img/banner-instagram.png" alt="Siga @lojachiquezada"></a>
+<div class="beneficios"><div><b>★</b>Produtos originais e com qualidade garantida</div>
+<div><b>5%</b>de desconto em compras à vista no Pix</div>
+<div><b>🚚</b>Frete grátis a partir de R$250 para todo Brasil</div>
+<div><b>↩</b>Troca sem custo adicional na primeira compra</div></div>
+${mosaico(em('Moletons'))}
+<section class="secao"><div class="cab"><h2>Navegue por categorias</h2></div><div class="tiles">${tiles}</div></section>
+${vitrine('Mais Vendidos','Mais vendidos')}${mosaico(em('Camisetas').slice(3))}
+${vitrine('Ofertas da Semana','Ofertas da Semana')}${mosaico(em('Acessórios'))}
+<div class="news"><h2>Receba novidades</h2><p style="color:#aaa">Cadastre seu e-mail e fique por dentro das novidades e ofertas.</p>
+<form onsubmit="event.preventDefault();this.innerHTML='<b>Cadastro recebido! 🎉</b>'"><input type="email" required placeholder="E-mail"><button>Cadastre-se</button></form></div>`;
+})();</script></body></html>

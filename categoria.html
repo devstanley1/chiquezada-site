@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Categoria</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<main><div id="lista">Carregando…</div></main>
+<script src="assets/js/loja.js"></script><script>
+const q=new URLSearchParams(location.search);const cat=q.get('c')||'';const busca=(q.get('q')||'').toLowerCase();
+layout(cat||'Busca');let pagina=1,ordem='rel',min=0,max=9999;
+(async()=>{const P=await carregar();
+function filtrar(){let r=P.filter(p=>(!cat||p.cats.includes(cat))&&(!busca||p.nome.toLowerCase().includes(busca))&&p.promo>=min&&p.promo<=max);
+ if(ordem==='maior')r.sort((a,b)=>b.promo-a.promo);if(ordem==='menor')r.sort((a,b)=>a.promo-b.promo);
+ if(ordem==='az')r.sort((a,b)=>a.nome.localeCompare(b.nome));if(ordem==='za')r.sort((a,b)=>b.nome.localeCompare(a.nome));
+ if(ordem==='desc')r.sort((a,b)=>desconto(b)-desconto(a));return r}
+function render(){const r=filtrar();const pags=Math.max(1,Math.ceil(r.length/18));pagina=Math.min(pagina,pags);
+ const itens=r.slice((pagina-1)*18,pagina*18);
+ document.getElementById('lista').innerHTML=`<div class="crumb">Página Inicial > ${esc(cat||'Busca: '+busca)}</div>
+ <h1 style="margin-bottom:20px">${esc(cat||'Resultados da busca')}</h1><div class="lista">
+ <aside class="filtros"><h4>Categorias</h4>${[...MENU,...ANIME].map(c=>`<a class="${c===cat?'on':''}" href="categoria.html?c=${slugCat(c)}">${c}</a>`).join('')}
+ <h4>Faixa de preço</h4><input id="min" type="number" placeholder="Mín" value="${min||''}"> - <input id="max" type="number" placeholder="Máx" value="${max<9999?max:''}">
+ <button class="comprar" style="padding:10px;font-size:14px" onclick="min=+document.getElementById('min').value||0;max=+document.getElementById('max').value||9999;pagina=1;render()">Filtrar</button>
+ <a href="categoria.html?c=${slugCat(cat)}">Limpar filtros</a></aside>
+ <div><div class="toolbar"><span>${r.length} produto(s)</span>
+ <select onchange="ordem=this.value;pagina=1;render()">
+ ${[['rel','Relevância'],['maior','Maior preço'],['menor','Menor preço'],['az','Nome A-Z'],['za','Nome Z-A'],['desc','Maior desconto']].map(([v,t])=>`<option value="${v}" ${v===ordem?'selected':''}>${t}</option>`).join('')}
+ </select></div>
+ ${itens.length?`<div class="grid" style="grid-template-columns:repeat(3,1fr)">${itens.map(card).join('')}</div>`:'<p>Nenhum produto encontrado nesta categoria.</p>'}
+ <div class="paginacao">${Array.from({length:pags},(_,i)=>`<button class="${i+1===pagina?'on':''}" onclick="pagina=${i+1};render();scrollTo(0,0)">${i+1}</button>`).join('')}</div>
+ </div></div>`}
+window.render=render;render();})();</script></body></html>

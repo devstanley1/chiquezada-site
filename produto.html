@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto</title>
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<main><div id="prod">Carregando…</div></main>
+<script src="assets/js/loja.js"></script><script>
+layout('Produto');const slug=new URLSearchParams(location.search).get('p');let sel={},qtd=1,atual;
+(async()=>{const P=await carregar();const p=P.find(x=>x.slug===slug);if(!p){document.getElementById('prod').innerHTML='<p>Produto não encontrado. <a href="index.html" style="color:#8b5cf6">Ver produtos →</a></p>';return}atual=p;
+document.title=p.nome+' - Chiquezada';const d=desconto(p);
+const rel=P.filter(x=>x.slug!==p.slug&&x.cats.some(c=>p.cats.includes(c))).slice(0,4);
+document.getElementById('prod').innerHTML=`
+<div class="crumb">Página Inicial > ${esc(p.cats[0]||'')} > ${esc(p.nome)}</div>
+<div class="produto"><div class="galeria"><img class="principal" id="principal" src="${esc(p.imgs[0])}">
+<div class="mini">${p.imgs.map((u,i)=>`<img class="${i?'':'on'}" src="${esc(u)}" data-u="${esc(u)}" onclick="document.getElementById('principal').src=this.dataset.u;document.querySelectorAll('.mini img').forEach(m=>m.classList.remove('on'));this.classList.add('on')">`).join('')}</div></div>
+<div><div class="disp">Disponibilidade: 1 dia útil</div><h1 style="margin:8px 0">${esc(p.nome)}</h1>
+<div class="estrelas">☆☆☆☆☆ <span style="color:#aaa">(Sem avaliações)</span></div>
+${p.preco>p.promo?`<div class="antigo" style="margin-top:14px">${BRL(p.preco)}</div>`:''}
+<div class="preco" style="font-size:34px">${BRL(p.promo)} ${d?`<span class="selo" style="position:static">-${d}%</span>`:''}</div>
+<div class="parc">${parcela(p)} sem juros · ${BRL(p.promo*0.95)} no Pix (5% off)</div>
+${Object.entries(p.vars).map(([k,vs])=>`<div class="vars"><b>${esc(k)}</b>${vs.map(v=>`<button data-k="${esc(k)}" data-v="${esc(v)}" onclick="sel[this.dataset.k]=this.dataset.v;this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${esc(v)}</button>`).join('')}</div>`).join('')}
+<div class="qtd"><button onclick="qtd=Math.max(1,qtd-1);document.getElementById('q').value=qtd">−</button>
+<input id="q" value="1" readonly><button onclick="qtd++;document.getElementById('q').value=qtd">+</button></div>
+<button class="comprar" onclick="comprar()">Comprar</button>
+<div class="urgencia">🔥 Apenas <b>12 produtos</b> em estoque<div class="barra"><i></i></div>
+Oferta acaba em <span class="cont" id="cont">--:--:--</span></div></div></div>
+<div class="desc"><h2>Descrição do produto</h2><p>${esc(p.desc||'Produto Chiquezada com qualidade garantida.')}</p></div>
+<section class="secao"><div class="cab"><h2>Produtos relacionados</h2></div>
+<div class="grid">${rel.map(card).join('')}</div></section>`;
+const fim=Date.now()+5*3600e3+42*60e3;setInterval(()=>{let s=Math.max(0,Math.floor((fim-Date.now())/1e3));
+const el=document.getElementById('cont');if(el)el.textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')},1000);
+})();
+function comprar(){const faltam=Object.keys(atual.vars).filter(k=>!sel[k]);
+if(faltam.length){alert('Selecione: '+faltam.join(', '));return}
+const c=carrinho();const chave=atual.slug+JSON.stringify(sel);
+const ex=c.find(i=>i.chave===chave);
+if(ex)ex.qtd+=qtd;else c.push({chave,slug:atual.slug,nome:atual.nome,img:atual.imgs[0],preco:atual.promo,vars:{...sel},qtd});
+salvarCart(c);document.getElementById('modal').style.display='flex'}</script></body></html>
